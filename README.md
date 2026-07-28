@@ -32,7 +32,7 @@ PassForge provides a comprehensive suite of tools to create, test, and analyze p
 
 ### 1. Password Options (Customization)
 
-* **Length Slider**: Adjust the desired length of your generated password (up to 16+ characters).
+* **Length Slider**: Adjust the desired length of your generated password (up to 50 characters).
 * **Character Sets**:
 * **Uppercase letters (`A-Z`)**: Includes standard uppercase ASCII characters.
 * **Lowercase letters (`a-z`)**: Includes standard lowercase ASCII characters.
