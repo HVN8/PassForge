@@ -5,4 +5,4 @@ A Python GUI application for generating secure passwords and evaluating their co
 ## Installation
 
 ```bash
-pip install git+[https://github.com/HVN8/PassForge.git](https://github.com/HVN8/PassForge.git)
+pip install passforge-gui
