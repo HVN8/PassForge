@@ -22,74 +22,66 @@ passforge
 
 ```
 
-Or download the standalone `.exe` file directly from the [Releases](https://www.google.com/search?q=https://github.com/HVN8/PassForge/releases) section. No Python required!
+Or download the standalone `.e<img width="1000" height="840" alt="PassForge_Password_Tab_Screenshot" src="https://github.com/user-attachments/assets/de7f4cf0-3989-40f1-abde-898a35a1a31c" />
+xe` file directly from the [Releases](https://www.google.com/search?q=https://github.com/HVN8/PassForge/releases) section. No Python required!
 
 ---
 
-## 📖 Detailed Features & Interface Guide
+# Overview
 
-PassForge is a desktop toolkit for creating and evaluating secrets - passwords, memorable passphrases, and PINs - built with Python and Tkinter. Rather than being a simple generator, it pairs three distinct generation modes with a live evaluation engine that scores whatever you generate (or type) in real time.
+PassForge is a desktop password toolkit built with Python and Tkinter. It generates strong passwords, memorable passphrases, and PINs, then evaluates whatever you generate (or type in yourself) using three independent scoring methods plus a real-world weak-pattern detector - all running entirely offline.
 
-## Features & Interface Guide
+## Generation modes
 
-PassForge is organized into three tabs - **Password**, **Memorable**, and **PIN** - each with its own generation options, sharing the same generate/copy/save controls and the same four-part evaluation panel. Below is a detailed breakdown of all available options and metrics.
+**Password** - Character-based random passwords.
+- Length: 4 - 50 characters (slider)
+- Character sets: uppercase, lowercase, digits, hyphen, underscore, space, symbols (`!"#$%&'*+,./:;=?@^~`), brackets (`[]{}()<>`), and Latin-1 accented characters (`Ä ö ü ß µ § © ® ±` etc.)
+- Exclude visually similar characters (`i I 1 l L o 0 O`)
+- No duplicate characters
+- No sequential runs (`abc`, `789`)
+- Don't start with a digit or symbol
+- Every checked category is guaranteed to appear at least once in the result
 
-### 1. Password Tab
+**Memorable** - Word-based passphrases (e.g. `Nougat-Mercury-Filter-Pretzel-Mosaic`).
+- 4 - 20 words, drawn from a curated ~450-word list of common, easy-to-picture nouns
+- The word list is automatically filtered so it can never contain (or embed) anything from the common-password dictionary, guaranteeing generated passphrases are never flagged as "weak" by the pattern detector
+- Optional: capitalize first letters, insert a random 2-digit number, use a random separator character instead of a hyphen
 
-Classic character-based generation with full control over the character pool.
+**PIN** - Numeric PINs.
+- 4 - 20 digits
+- Secure mode (default): no repeated digits, no simple ascending/descending runs - supports up to 10 digits, since that's every unique digit 0–9
+- Easy-to-remember mode: no restrictions (explicitly labeled "not secure")
 
-- **Length Slider**: Choose a length from 4 to 50 characters.
-- **Character Sets**:
-  - Uppercase letters (`A-Z`) / Lowercase letters (`a-z`) / Digits (`0-9`)
-  - Space (` `): For passphrase-style spacing.
-  - Symbols (`!@#$...`): Adds special punctuation for complexity.
-  - Brackets (`([{<`): Parentheses, brackets, and angle brackets.
-  - Hyphen (`-`) & Underscore (`_`)
-  - Latin-1 (`Ä, µ, §...`): Extended ASCII / Latin-1 characters.
-- **Smart Filtering Rules**:
-  - Exclude similar characters (`i, l, 1, I, L, o, 0, O`): Removes visually confusing characters.
-  - No duplicate characters: Every character appears only once.
-  - No sequences (`abc, 789`): Blocks consecutive keyboard or alphabetic runs.
-  - Don't start with a digit or symbol.
+**Manual entry** - You can also type or paste any existing password into the field to run it through the full evaluation suite without generating anything.
 
-### 2. Memorable Tab
+## Strength evaluation
 
-Generates diceware-style passphrases from a curated, easy-to-picture word list (e.g. `Fjord-Cipher-Granola-Pangolin-Biscuit`) - far easier to remember and type than random characters, while remaining measurably strong.
+Every generated or typed value is scored four ways simultaneously:
 
-- **Word Count Slider**: 4 to 20 words (default: 5).
-- **Capitalize first letters**: Title-case each word.
-- **Add a number**: Inserts a random two-digit filler at a random position in the sequence.
-- **Random separator**: Swaps the default hyphen for a randomly chosen symbol.
-- The word list is automatically filtered at startup so none of its entries can ever overlap with the common-password dictionary used elsewhere in the app - a generated passphrase is never unfairly penalized for "containing a common word."
+1. **Overall Evaluation** - a weighted composite (0–10) combining the three methods below, *unless* the value matches a known weak pattern (see below), in which case it's forced to 1/10 regardless of its mathematical score.
+2. **Method 1 - UIC/PasswordMeter**: a heuristic 0–100% score based on character variety, placement, repetition, and sequences (see the point breakdown above).
+3. **Method 2 - Entropy**: Shannon entropy in bits, calculated from the actual character pool in use (26/52/62/80+ symbols depending on what's present).
+4. **Method 3 - Crack time**: estimated brute-force time assuming 100 billion guesses/second, formatted from seconds up to "× 10^n years" for astronomically large results.
 
-### 3. PIN Tab
+### Weak-pattern detection
 
-Generates numeric PINs for lock screens, safes, and similar use cases.
+Independent of the math above, every password/PIN is checked against:
+- A dictionary of thousands of common passwords (RockYou/HaveIBeenPwned-style lists, common names, and their typical numeric/symbol suffixes - `password123`, `password2024`, etc.)
+- Leetspeak-normalized variants of that dictionary (`p4ssw0rd` → `password`)
+- Dictionary words embedded anywhere inside a longer string, not just exact matches
+- Keyboard-adjacency walks (`qwerty`, `asdfgh`)
+- "Word + year" patterns (`david<img width="1000" height="840" alt="PassForge_Password_Tab_Screenshot" src="https://github.com/user-attachments/assets/8f78b07e-d427-422a-90ea-77539ad3e911" />
+1998`)
+- Pure alphabetic/numeric sequences (`abcde`, `98765`)
+- Repeated character blocks (`abcabc`, `1212`)
+- For PINs specifically: whether the digits read as a plausible birth date (day/month, month/year, full date, etc.)
 
-- **Digit Count Slider**: 4 to 20 digits (default: 6).
-- **Secure by default**: No repeated digits and no runs like `1234`, up to the 10-digit ceiling secure mode allows (there are only 10 unique digits).
-- **Easy-to-remember pattern (not secure)**: Drops those restrictions, allowing PINs with repeats like `0288`. Automatically switched on once the slider passes 10 digits, since a duplicate-free PIN isn't mathematically possible beyond that length.
-- **Birth-date detection**: PINs matching a common date format (a bare year, day/month, month/year, or a full date) are automatically flagged as weak in the evaluation panel.
+Any match overrides the composite score to 1/10 - this is what catches passwords that look statistically strong (long, mixed-case, symbols) but are still trivially guessable in practice.
 
-### 4. Main Actions & Manual Testing
+## Other features
 
-Shared across all three tabs:
-
-- **Generate**: Creates a new secret using the current tab's selected options.
-- **Interactive Text Input**: Type or paste your own password, word combination, or PIN directly into the field - the evaluation engine scores it instantly, live, as you type. Input is filtered per tab (Password accepts any character, Memorable accepts letters/digits/hyphens, PIN accepts digits only).
-- **Copy**: Copies the current value to your clipboard.
-- **Generate 10 to a file**: Batch mode that saves 10 generated values - passwords, word combinations, or PINs, depending on the active tab - to a text file.
-
-### 5. Security Evaluation Engine
-
-Every generated or typed value is scored with an **Overall Evaluation** (out of 10) plus three independent methods, all updating live:
-
-- **Method 1 - UIC (PasswordMeter / Heuristic Analysis)**: Scores structural complexity from character diversity, length, and positioning; penalizes repeated characters and sequential runs.
-- **Method 2 - Entropy Calculation**: Measures randomness in bits. On the Password and PIN tabs this reflects the character pool in use; on the Memorable tab it's word-aware instead, crediting real entropy per recognized dictionary word rather than per letter, so long passphrases aren't misleadingly overrated.
-- **Method 3 - Crack Time Estimation**: Estimates brute-force cracking time, from "Instant" to billions of years, derived directly from the entropy above.
-
-The Overall Evaluation also applies mode-specific checks on top of the three methods:
-
-- **Password**: Flags common dictionary passwords, keyboard patterns, name+year combos, and repeated/sequential runs - capping the score even when the raw stats look strong.
-- **Memorable**: Skips the dictionary-word penalty (a passphrase is supposed to contain real words) and scores on genuine word-count entropy instead.
-- **PIN**: Flags PINs that resemble birth dates.
+- **Batch export** - generate 10 passwords/passphrases/PINs at once and save them to a text file.
+- **Copy to clipboard** with visual confirmation.
+- **Cryptographically secure generation** - uses Python's `secrets` module (CSPRNG) throughout, never `random`.
+- **Fully offline** - nothing typed or generated ever leaves the machine; there's no network activity at all.
+- **Live re-evaluation** - typing directly into the display field re-scores in real time using the same engine as generation.
