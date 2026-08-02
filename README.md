@@ -2,6 +2,8 @@
 
 The Ultimate Password Generator & Complexity Evaluator - PassForge is a feature-rich Python GUI application designed for generating ultra-secure passwords, PINs, and memorable passphrases while evaluating their cryptographic strength in real time.
 
+<img width="1000" height="840" alt="PassForge_Password_Tab_Screenshot" src="https://github.com/user-attachments/assets/de7f4cf0-3989-40f1-abde-898a35a1a31c" />
+
 ---
 
 ## 🚀 Installation
@@ -22,8 +24,7 @@ passforge
 
 ```
 
-Or download the standalone `.e<img width="1000" height="840" alt="PassForge_Password_Tab_Screenshot" src="https://github.com/user-attachments/assets/de7f4cf0-3989-40f1-abde-898a35a1a31c" />
-xe` file directly from the [Releases](https://www.google.com/search?q=https://github.com/HVN8/PassForge/releases) section. No Python required!
+Or download the standalone `.exe` file directly from the [Releases](https://github.com/HVN8/PassForge/releases) section. No Python required!
 
 ---
 
