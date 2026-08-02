@@ -71,8 +71,7 @@ Independent of the math above, every password/PIN is checked against:
 - Leetspeak-normalized variants of that dictionary (`p4ssw0rd` → `password`)
 - Dictionary words embedded anywhere inside a longer string, not just exact matches
 - Keyboard-adjacency walks (`qwerty`, `asdfgh`)
-- "Word + year" patterns (`david<img width="1000" height="840" alt="PassForge_Password_Tab_Screenshot" src="https://github.com/user-attachments/assets/8f78b07e-d427-422a-90ea-77539ad3e911" />
-1998`)
+- "Word + year" patterns (`david1998`)
 - Pure alphabetic/numeric sequences (`abcde`, `98765`)
 - Repeated character blocks (`abcabc`, `1212`)
 - For PINs specifically: whether the digits read as a plausible birth date (day/month, month/year, full date, etc.)
